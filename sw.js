@@ -24,7 +24,7 @@ self.addEventListener('fetch',e=>{
  if(path.includes('..')||path.startsWith('/'))return blocked();
  const k=await getKey();
  const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode(path))),x=>x.toString(16).padStart(2,'0')).join('');
- const response=await fetch(new URL(hash+'.bin',base),{cache:'no-store'});
+ const response=await fetch(new URL(hash+'.bin?v=14',base),{cache:'no-store'});
  if(!response.ok)return new Response('Not found',{status:404});
  const dat=new Uint8Array(await response.arrayBuffer());
  const clear=await crypto.subtle.decrypt({name:'AES-GCM',iv:dat.slice(0,12),additionalData:enc.encode(path)},k,dat.slice(12));
